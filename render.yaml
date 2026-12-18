@@ -1,0 +1,49 @@
+databases:
+  - name: avg-videography-db
+    plan: free
+    databaseName: anuj_videography
+    user: anuj_user
+
+services:
+  - type: web
+    name: anuj-films-videography
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: APP_NAME
+        value: "Anuj Films"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: avg-videography-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: avg-videography-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: avg-videography-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: avg-videography-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: avg-videography-db
+          property: password
+      - key: ADMIN_IDLE_TIMEOUT
+        value: "15"
+      - key: STUDIO_UPI_ID
+        value: "7779858276@upi"
+      - key: STUDIO_UPI_NAME
+        value: "Anuj Films"
